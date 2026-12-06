@@ -25,7 +25,7 @@ button.small{padding:7px 10px;font-size:13px}
 .member b{font-size:16px}.tag{display:inline-block;background:#2a1a08;color:var(--acc);border:1px solid var(--acc);border-radius:20px;padding:1px 9px;font-size:12px;margin-left:6px}
 .mut{color:var(--mut);font-size:13px}.actions{display:flex;gap:6px;align-items:start}
 a{color:var(--acc);text-decoration:none}
-.tabs{display:flex;gap:8px;margin:14px 0}.tabs button{flex:1}
+.tabs{display:flex;gap:8px;margin:14px 0;flex-wrap:wrap}.tabs button{flex:1;min-width:100px}
 .hidden{display:none}
 </style>
 </head>
@@ -47,6 +47,9 @@ a{color:var(--acc);text-decoration:none}
 <button id="tabMembros">Membros</button>
 <button id="tabCadastro" class="ghost">Cadastrar</button>
 <button id="tabPresenca" class="ghost">Presença</button>
+<button id="tabAgenda" class="ghost">Agenda</button>
+<button id="tabFinancas" class="ghost">Finanças</button>
+<button id="tabOracao" class="ghost">Oração</button>
 </div>
 
 <section id="viewMembros" class="card">
@@ -90,11 +93,39 @@ a{color:var(--acc);text-decoration:none}
 <p class="mut" id="dataHoje"></p>
 <div id="listaPresenca"></div>
 </section>
+
+<section id="viewAgenda" class="card hidden">
+<h2 style="margin-top:0">Agenda do ministério</h2>
+<form id="formEvento"><div class="grid">
+<div><label>Evento</label><input id="eTitulo" required placeholder="Culto dos Homens Fortes"></div>
+<div><label>Data e hora</label><input id="eData" type="datetime-local" required></div></div>
+<label>Local</label><input id="eLocal" placeholder="AD Cardoso II">
+<div class="row"><button>Adicionar evento</button></div></form>
+<div id="listaEventos"></div>
+</section>
+<section id="viewFinancas" class="card hidden">
+<h2 style="margin-top:0">Finanças</h2>
+<p class="mut">Entradas: <b id="finEntradas">R$ 0</b> • Saídas: <b id="finSaidas">R$ 0</b> • Saldo: <b id="finSaldo">R$ 0</b></p>
+<form id="formFinanca"><div class="grid">
+<div><label>Descrição</label><input id="finDesc" required placeholder="Oferta do culto"></div>
+<div><label>Valor (R$)</label><input id="finValor" type="number" step="0.01" min="0" required></div></div>
+<div class="grid"><div><label>Tipo</label><select id="finTipo"><option>Entrada</option><option>Saída</option></select></div>
+<div><label>Data</label><input id="finData" type="date" required></div></div>
+<div class="row"><button>Lançar</button></div></form>
+<div id="listaFinancas"></div>
+</section>
+<section id="viewOracao" class="card hidden">
+<h2 style="margin-top:0">Pedidos de oração</h2>
+<form id="formOracao"><label>Nome</label><input id="oNome" required>
+<label>Pedido</label><textarea id="oPedido" rows="2" required></textarea>
+<div class="row"><button>Registrar pedido</button></div></form>
+<div id="listaOracoes"></div>
+</section>
 </main>
 
 <script>
 const KEY='homensFortesADCardoso2';
-let db=JSON.parse(localStorage.getItem(KEY)||'{"membros":[],"presencas":{}}');
+let db=JSON.parse(localStorage.getItem(KEY)||'{"membros":[],"presencas":{},"eventos":[],"financas":[],"oracoes":[]}');db.eventos=db.eventos||[];db.financas=db.financas||[];db.oracoes=db.oracoes||[];
 const $=id=>document.getElementById(id);
 const hoje=()=>new Date().toISOString().slice(0,10);
 function salvar(){localStorage.setItem(KEY,JSON.stringify(db));render()}
@@ -127,10 +158,13 @@ function render(){
   <button class="${presentes.includes(m.id)?'':'ghost'} small" onclick="presenca('${m.id}')">${presentes.includes(m.id)?'Presente ✓':'Marcar'}</button></div>`).join('')
   :'<p class="mut">Cadastre membros primeiro.</p>';
 }
-function mostrar(v){['Membros','Cadastro','Presenca'].forEach(x=>{$('view'+x).classList.toggle('hidden',x!==v);$('tab'+x).classList.toggle('ghost',x!==v)})}
+function mostrar(v){['Membros','Cadastro','Presenca','Agenda','Financas','Oracao'].forEach(x=>{$('view'+x).classList.toggle('hidden',x!==v);$('tab'+x).classList.toggle('ghost',x!==v)})}
 $('tabMembros').onclick=()=>mostrar('Membros');
 $('tabCadastro').onclick=()=>mostrar('Cadastro');
 $('tabPresenca').onclick=()=>mostrar('Presenca');
+$('tabAgenda').onclick=()=>mostrar('Agenda');
+$('tabFinancas').onclick=()=>mostrar('Financas');
+$('tabOracao').onclick=()=>mostrar('Oracao');
 $('busca').oninput=render;
 $('form').onsubmit=e=>{e.preventDefault();
  const m={id:$('fId').value||Date.now().toString(),nome:$('fNome').value.trim(),tel:$('fTel').value.trim(),
@@ -157,7 +191,28 @@ $('btnImportar').onclick=()=>$('fileImportar').click();
 $('fileImportar').onchange=e=>{const f=e.target.files[0];if(!f)return;
  f.text().then(t=>{try{const d=JSON.parse(t);if(!Array.isArray(d.membros))throw 0;
  db=d;salvar();alert('Backup importado com sucesso.')}catch(_){alert('Arquivo inválido.')}})};
-render();
+
+const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+function renderExtra(){
+ $('listaEventos').innerHTML=db.eventos.slice().sort((a,b)=>a.data.localeCompare(b.data)).map(e=>`
+  <div class="member"><div><b>${esc(e.titulo)}</b><div class="mut">${new Date(e.data).toLocaleString('pt-BR')} ${e.local?'• '+esc(e.local):''}</div></div>
+  <button class="ghost small" onclick="apagar('eventos','${e.id}')">Excluir</button></div>`).join('')||'<p class="mut">Nenhum evento.</p>';
+ const en=db.financas.filter(f=>f.tipo==='Entrada').reduce((a,f)=>a+f.valor,0);
+ const sa=db.financas.filter(f=>f.tipo==='Saída').reduce((a,f)=>a+f.valor,0);
+ $('finEntradas').textContent=brl(en);$('finSaidas').textContent=brl(sa);$('finSaldo').textContent=brl(en-sa);
+ $('listaFinancas').innerHTML=db.financas.slice().sort((a,b)=>b.data.localeCompare(a.data)).map(f=>`
+  <div class="member"><div><b>${esc(f.desc)}</b><span class="tag">${esc(f.tipo)}</span>
+  <div class="mut">${f.data.split('-').reverse().join('/')} • ${brl(f.valor)}</div></div>
+  <button class="ghost small" onclick="apagar('financas','${f.id}')">Excluir</button></div>`).join('')||'<p class="mut">Nenhum lançamento.</p>';
+ $('listaOracoes').innerHTML=db.oracoes.slice().reverse().map(o=>`
+  <div class="member"><div><b>${esc(o.nome)}</b><div class="mut">${esc(o.pedido)}</div></div>
+  <button class="ghost small" onclick="apagar('oracoes','${o.id}')">Excluir</button></div>`).join('')||'<p class="mut">Nenhum pedido.</p>';
+}
+window.apagar=(k,id)=>{db[k]=db[k].filter(x=>x.id!==id);salvar()};
+$('formEvento').onsubmit=e=>{e.preventDefault();db.eventos.push({id:Date.now().toString(),titulo:$('eTitulo').value,data:$('eData').value,local:$('eLocal').value});e.target.reset();salvar()};
+$('formFinanca').onsubmit=e=>{e.preventDefault();db.financas.push({id:Date.now().toString(),desc:$('finDesc').value,valor:+$('finValor').value,tipo:$('finTipo').value,data:$('finData').value});e.target.reset();salvar()};
+$('formOracao').onsubmit=e=>{e.preventDefault();db.oracoes.push({id:Date.now().toString(),nome:$('oNome').value,pedido:$('oPedido').value});e.target.reset();salvar()};
+const _render=render;render=function(){_render();renderExtra()};render();
 </script>
 </body>
 </html>
