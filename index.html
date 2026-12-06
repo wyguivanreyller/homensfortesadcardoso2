@@ -77,14 +77,14 @@ h1,h2{letter-spacing:2px;text-transform:uppercase}
 </section>
 
 <nav class="tabs">
-<button data-view="Membros">Homens</button>
-<button data-view="Cadastro" class="ghost">Cadastro</button>
+<button data-view="Membros" class="ghost">Homens</button>
+<button data-view="Cadastro">Cadastro</button>
 <button data-view="Presenca" class="ghost">Presença</button>
 <button data-view="Agenda" class="ghost">Agenda</button>
 <button data-view="Lideranca" class="ghost">Liderança</button>
 </nav>
 
-<section id="viewMembros" class="card">
+<section id="viewMembros" class="card hidden">
 <h2 style="margin-top:0">Homens</h2>
 <input id="busca" placeholder="Buscar por nome, telefone ou função...">
 <div class="row" style="margin-top:10px">
@@ -100,7 +100,7 @@ h1,h2{letter-spacing:2px;text-transform:uppercase}
 </div>
 </section>
 
-<section id="viewCadastro" class="card hidden">
+<section id="viewCadastro" class="card">
 <h2 id="formTitulo" style="margin-top:0">Cadastrar homem</h2>
 <form id="formMembro">
 <input type="hidden" id="fId">
@@ -212,7 +212,7 @@ const hoje=()=>new Date().toISOString().slice(0,10);
 const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 function toast(msg){const t=$('toast-notification');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}
 function salvar(msg){localStorage.setItem(KEY,JSON.stringify(db));render();if(msg)toast(msg)}
-function mostrar(v){['Membros','Cadastro','Presenca','Agenda','Lideranca'].forEach(x=>$('view'+x).classList.toggle('hidden',x!==v));
+function mostrar(v){if(v==='Membros'&&!liderLogado){toast('Área restrita: entra com login da liderança.');v='Lideranca'}['Membros','Cadastro','Presenca','Agenda','Lideranca'].forEach(x=>$('view'+x).classList.toggle('hidden',x!==v));
 document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('ghost',b.dataset.view!==v));window.scrollTo({top:0,behavior:'smooth'})}
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>mostrar(b.dataset.view));
 $('btnLiderancaTopo').onclick=()=>mostrar('Lideranca');
@@ -240,7 +240,7 @@ calcado:$('fCalcado').value.trim(),oracao:$('fOracao').value.trim(),obs:$('fObs'
 foto:window._foto||antigo.foto||'',fotoFamilia:window._fotoFamilia||antigo.fotoFamilia||''};
 if($('fId').value)db.membros=db.membros.map(x=>x.id===m.id?m:x);else db.membros.push(m);
 e.target.reset();$('fId').value='';window._foto=window._fotoFamilia='';$('formTitulo').textContent='Cadastrar homem';
-salvar('Cadastro salvo com sucesso!');mostrar('Membros')};
+salvar('Cadastro salvo com sucesso!');mostrar(liderLogado?'Membros':'Cadastro')};
 $('btnLimpar').onclick=()=>{$('formMembro').reset();$('fId').value='';toast('Campos limpos.')};
 window.editar=id=>{const m=db.membros.find(x=>x.id===id);if(!m)return;
 $('fId').value=m.id;$('fNome').value=m.nome;$('fCpf').value=m.cpf||'';$('fRg').value=m.rg||'';$('fTelefone').value=m.telefone||'';
@@ -343,7 +343,7 @@ $('formEquipe').onsubmit=e=>{e.preventDefault();db.equipe.push({id:Date.now().to
 $('formLogin').onsubmit=e=>{e.preventDefault();
 const _u=$('loginUser').value.trim().toUpperCase();
 if((_u==='PASTOR'||_u==='LIDER'||_u===String(db.credenciais.user).toUpperCase())&&$('loginPass').value==='2027'){
-liderLogado=true;sessionStorage.setItem('hfLider','1');render();toast('Bem-vindo à Área da Liderança.')}
+liderLogado=true;sessionStorage.setItem('hfLider','1');render();toast('Bem-vindo à Área da Liderança.');mostrar('Membros')}
 else toast('Usuário ou senha incorretos.')};
 $('btnSair').onclick=()=>{liderLogado=false;sessionStorage.removeItem('hfLider');render();toast('Sessão da liderança bloqueada.')};
 $('formCredenciais').onsubmit=e=>{e.preventDefault();db.credenciais={user:$('novoUser').value.trim(),pass:$('novaSenha').value};e.target.reset();salvar('Credenciais alteradas.')};
