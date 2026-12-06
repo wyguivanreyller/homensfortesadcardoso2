@@ -3,116 +3,128 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Homens Fortes — AD Cardoso II</title>
+<title>Homens Fortes - AD Cardoso II</title>
 <style>
-:root{--bg:#04121f;--card:#071c2e;--line:#0e4a66;--txt:#f5fbff;--mut:#9fc6d8;--acc:#19c8ee;--ok:#2ecc71;--bad:#ff5252}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--txt)}
-header{padding:22px 18px 10px;text-align:center}h1{margin:0;font-size:26px;letter-spacing:.5px}h1 span{color:var(--acc)}
-header p{color:var(--mut);margin:6px 0 0;font-size:14px}
-main{max-width:860px;margin:0 auto;padding:14px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:10px 0}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
-.stat b{font-size:24px;color:var(--acc);display:block}.stat small{color:var(--mut)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
-label{font-size:13px;color:var(--mut);display:block;margin:10px 0 4px}
-input,select,textarea{width:100%;padding:11px;border-radius:10px;border:1px solid var(--line);background:#041826;color:var(--txt);font-size:16px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:560px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
-button{background:var(--acc);color:#000;border:0;border-radius:10px;padding:12px 16px;font-weight:700;font-size:15px;cursor:pointer}
-button.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
-button.small{padding:7px 10px;font-size:13px}
-.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.member{display:flex;justify-content:space-between;gap:10px;padding:12px;border:1px solid var(--line);border-radius:12px;margin:8px 0;background:#041826}
-.member b{font-size:16px}.tag{display:inline-block;background:#06344a;color:var(--acc);border:1px solid var(--acc);border-radius:20px;padding:1px 9px;font-size:12px;margin-left:6px}
-.mut{color:var(--mut);font-size:13px}.actions{display:flex;gap:6px;align-items:start}
-a{color:var(--acc);text-decoration:none}
-.tabs{display:flex;gap:8px;margin:14px 0;flex-wrap:wrap}.tabs button{flex:1;min-width:100px}
-.hidden{display:none}
+:root{--bg:#030712;--card:#0b1120;--card2:rgba(17,24,39,.85);--acc:#0ea5e9;--acc2:#38bdf8;--txt:#f8fafc;--mut:#94a3b8;--line:#164e63;--ok:#22c55e;--warn:#eab308;--bad:#ef4444}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 500px at 50% -10%,#0c2a44,var(--bg));color:var(--txt);font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+main{max-width:860px;margin:auto;padding:16px 14px 48px}
+.card{background:var(--card2);border:1px solid var(--line);border-radius:22px;padding:18px;margin:14px 0;box-shadow:0 0 24px rgba(14,165,233,.12)}
+h1{font-size:44px;line-height:1.02;margin:10px 0 4px;letter-spacing:1px;text-align:center}
+.sub{color:var(--acc2);letter-spacing:4px;font-weight:700;text-align:center}
+.tag{display:inline-block;border:1px solid var(--acc);color:var(--acc2);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700;letter-spacing:1px}
+.center{text-align:center}.mut{color:var(--mut)}label{display:block;margin:12px 0 5px;color:var(--acc2);font-weight:700;font-size:14px}
+input,select,textarea{width:100%;padding:14px;border-radius:14px;border:1px solid var(--line);background:#020617;color:var(--txt);font-size:16px}
+button,.btn{background:linear-gradient(90deg,var(--acc),#2563eb);color:#fff;border:0;border-radius:14px;padding:14px 18px;font-weight:800;font-size:15px;cursor:pointer;text-decoration:none;display:inline-block;text-align:center}
+.ghost{background:#111827;border:1px solid var(--line);color:var(--txt)}.small{padding:10px 12px;font-size:13px}
+.danger{background:#7f1d1d}.gold{background:#713f12}.green{background:#14532d}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:560px){.grid{grid-template-columns:1fr}h1{font-size:36px}}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;text-align:center}
+.stat b{font-size:28px;color:var(--acc2);display:block}.stat span{color:var(--mut);font-size:12px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.tabs button{flex:1;min-width:105px}
+.member{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin:12px 0}
+.member h3{margin:0 0 6px;font-size:21px}.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.hidden{display:none!important}.avatar{width:74px;height:74px;border-radius:18px;background:#082f49;color:var(--acc2);display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900;overflow:hidden;flex:none}
+.avatar img{width:100%;height:100%;object-fit:cover}.flex{display:flex;gap:14px}
+#toast-notification{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(90px);background:#082f49;border:1px solid var(--acc);color:#fff;padding:14px 20px;border-radius:14px;font-weight:700;transition:.3s;z-index:99;max-width:92vw;text-align:center}
+#toast-notification.show{transform:translateX(-50%)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;z-index:90;padding:16px}
+.modal>div{background:var(--card);border:1px solid var(--acc);border-radius:22px;padding:20px;max-width:520px;width:100%}
 </style>
 </head>
 <body>
-<header>
+<main>
+<header class="center">
 <p><span class="tag">● ACESSO LIVRE • CADASTRO DE MEMBRO</span></p>
-<p><button class="ghost small" id="btnLideranca">🔒 Área da Liderança</button></p>
+<p><button class="ghost small" id="btnLiderancaTopo">🔒 Área da Liderança</button></p>
 <p><span class="tag">SISTEMA PASTORAL INTELIGENTE</span></p>
 <h1>HOMENS<br>FORTES</h1>
-<p style="color:var(--acc);letter-spacing:4px;font-weight:700">AD CARDOSO 2</p>
-<p style="color:var(--acc);letter-spacing:3px">HOMENS FORTES • CAMPO DE CAMPINAS</p>
-<div style="font-size:110px;line-height:1;text-shadow:0 0 34px #19c8ee">🌐</div>
+<p class="sub">AD CARDOSO 2</p>
+<p class="sub" style="font-size:13px">HOMENS FORTES • CAMPO DE CAMPINAS</p>
+<div style="font-size:104px;line-height:1.1;text-shadow:0 0 36px var(--acc)">🌐</div>
 </header>
-<main>
+
 <section class="card">
-<h2 style="color:var(--acc);margin-top:0">JÁ POSSUI CADASTRO?</h2>
+<h2 style="color:var(--acc2);margin-top:0">JÁ POSSUI CADASTRO?</h2>
 <p class="mut">Digite seu CPF para carregar e editar apenas os seus dados.</p>
-<div class="row"><input id="buscaCpf" placeholder="000.000.000-00" style="flex:1">
-<button id="btnBuscarCpf">Buscar Meu Cadastro</button></div>
-</section>
-<section class="stats">
-<div class="stat"><b id="stTotal">0</b><small>Membros</small></div>
-<div class="stat"><b id="stLideres">0</b><small>Liderança</small></div>
-<div class="stat"><b id="stPresenca">0</b><small>Presentes hoje</small></div>
-<div class="stat"><b id="stAniv">0</b><small>Aniversários do mês</small></div>
+<div class="row"><input id="buscaCpf" placeholder="000.000.000-00" inputmode="numeric"><button id="btnBuscarCpf">Buscar Meu Cadastro</button></div>
 </section>
 
-<div class="tabs">
-<button id="tabMembros">Membros</button>
-<button id="tabCadastro" class="ghost">Cadastrar</button>
-<button id="tabPresenca" class="ghost">Presença</button>
-<button id="tabAgenda" class="ghost">Agenda</button>
-<button id="tabFinancas" class="ghost">Finanças</button>
-<button id="tabOracao" class="ghost">Oração</button>
-</div>
+<section class="stats">
+<div class="stat"><b id="stMembros">0</b><span>Membros ativos</span></div>
+<div class="stat"><b id="stLideranca">0</b><span>Liderança</span></div>
+<div class="stat"><b id="stPresentes">0</b><span>Presentes hoje</span></div>
+<div class="stat"><b id="stAniversarios">0</b><span>Aniversários do mês</span></div>
+</section>
+
+<nav class="tabs">
+<button data-view="Membros">Membros</button>
+<button data-view="Cadastro" class="ghost">Cadastro</button>
+<button data-view="Presenca" class="ghost">Presença</button>
+<button data-view="Agenda" class="ghost">Agenda</button>
+<button data-view="Financas" class="ghost">Finanças</button>
+<button data-view="Oracao" class="ghost">Oração</button>
+<button data-view="Lideranca" class="ghost">Liderança</button>
+</nav>
 
 <section id="viewMembros" class="card">
-<input id="busca" placeholder="Buscar por nome, telefone ou cargo...">
-<div id="lista"></div>
+<h2 style="margin-top:0">Membros</h2>
+<input id="busca" placeholder="Buscar por nome, telefone ou função...">
+<div class="row" style="margin-top:10px">
+<select id="filtroStatus"><option value="">Todos os status</option><option>Ativo</option><option>Em acompanhamento</option><option>Liderança</option><option>Visitante</option><option>Afastado</option></select>
+<select id="filtroFuncao"><option value="">Todas as funções</option></select>
+</div>
+<div id="listaMembros"></div>
+<h3>Backup</h3>
 <div class="row">
-<button class="ghost small" id="btnExportar">Exportar backup</button>
-<label style="margin:0"><button class="ghost small" id="btnImportar" type="button">Importar backup</button></label>
-<input type="file" id="fileImportar" accept=".json" class="hidden">
+<button class="ghost" id="btnExportarJson">Exportar JSON</button>
+<button class="ghost" id="btnExportarCsv">Exportar CSV</button>
+<label class="btn ghost" style="margin:0">Importar JSON<input id="importar" type="file" accept=".json" hidden></label>
 </div>
 </section>
 
 <section id="viewCadastro" class="card hidden">
-<h2 id="formTitulo" style="margin-top:0">Novo membro</h2>
-<form id="form">
+<h2 id="formTitulo" style="margin-top:0">Cadastrar membro</h2>
+<form id="formMembro">
 <input type="hidden" id="fId">
 <label>Nome completo *</label><input id="fNome" required>
-<div class="grid"><div><label>CPF</label><input id="fCpf" placeholder="000.000.000-00"></div>
-<div><label>RG</label><input id="fRg"></div></div>
-<div class="grid"><div><label>📷 Foto do Membro</label><input id="fFoto" type="file" accept="image/*"></div>
-<div><label>📷 Foto da Família</label><input id="fFotoFamilia" type="file" accept="image/*"></div></div>
-<p class="mut">Foto do membro usada também na arte de aniversário.</p>
 <div class="grid">
-<div><label>Telefone / WhatsApp</label><input id="fTel" inputmode="tel" placeholder="(62) 9 9999-9999"></div>
-<div><label>Data de nascimento</label><input id="fNasc" type="date"></div>
+<div><label>CPF</label><input id="fCpf" placeholder="000.000.000-00" inputmode="numeric"></div>
+<div><label>RG</label><input id="fRg"></div>
 </div>
 <div class="grid">
-<div><label>Cargo / função</label>
-<select id="fCargo">
-<option>Membro</option><option>Presidente</option><option>Vice-presidente</option>
-<option>1º Secretário</option><option>2º Secretário</option><option>1º Tesoureiro</option>
-<option>2º Tesoureiro</option><option>Regente</option><option>Conselheiro</option>
-<option>Diácono</option><option>Presbítero</option><option>Pastor</option><option>Visitante</option>
-</select></div>
-<div><label>Situação</label>
-<select id="fSituacao"><option>Ativo</option><option>Afastado</option><option>Visitante</option></select></div>
+<div><label>📷 Foto do Membro</label><input id="fFoto" type="file" accept="image/*"></div>
+<div><label>📷 Foto da Família</label><input id="fFotoFamilia" type="file" accept="image/*"></div>
 </div>
+<p class="mut">Foto do membro usada também na arte de aniversário. JPG, PNG, WEBP, HEIC...</p>
 <label>Localização por CEP (integração Google Maps)</label>
-<div class="row"><input id="fCep" placeholder="00000-000" style="flex:1"><button type="button" id="btnCep">Buscar CEP</button></div>
-<label>Endereço</label><input id="fEndereco" placeholder="Rua, número, quadra, lote, bairro, cidade - UF">
-<div class="grid"><div><label>Camiseta</label><input id="fCamiseta" placeholder="G"></div>
-<div><label>Calça</label><input id="fCalca" placeholder="42"></div></div>
+<div class="row"><input id="fCep" placeholder="00000-000" inputmode="numeric"><button type="button" id="btnCep">Buscar CEP</button></div>
+<label>Endereço / Setor / Bairro</label>
+<input id="fEndereco" placeholder="Rua, número, quadra, lote, bairro — Aparecida de Goiânia / região de Campinas">
+<div class="grid">
+<div><label>Telefone / WhatsApp *</label><input id="fTelefone" required placeholder="(62) 99999-9999" inputmode="tel"></div>
+<div><label>Data de nascimento</label><input id="fNascimento" type="date"></div>
+</div>
+<div class="grid">
+<div><label>Função / Cargo / Ministério</label>
+<select id="fFuncao"><option>Presidente</option><option>Vice-presidente</option><option>1º Secretário</option><option>2º Secretário</option><option>1º Tesoureiro</option><option>2º Tesoureiro</option><option>Regente</option><option>Conselheiro</option><option>Diácono</option><option>Presbítero</option><option>Pastor</option><option selected>Membro</option><option>Visitante</option></select></div>
+<div><label>Status</label>
+<select id="fStatus"><option>Ativo</option><option>Em acompanhamento</option><option>Liderança</option><option>Visitante</option><option>Afastado</option></select></div>
+</div>
+<div class="grid">
+<div><label>Camiseta</label><input id="fCamiseta" placeholder="G"></div>
+<div><label>Calça</label><input id="fCalca" placeholder="42"></div>
+</div>
 <label>Calçado</label><input id="fCalcado" placeholder="41">
 <label>Sugestão / Pedido de oração</label><textarea id="fOracao" rows="2"></textarea>
 <label>Observações</label><textarea id="fObs" rows="2"></textarea>
-<div class="row"><button type="submit">Salvar</button><button type="button" class="ghost" id="btnLimpar">Limpar</button></div>
+<div class="row" style="margin-top:14px"><button>✓ Salvar Cadastro</button><button type="button" class="ghost" id="btnLimpar">Limpar Campos</button></div>
 </form>
 </section>
 
 <section id="viewPresenca" class="card hidden">
 <h2 style="margin-top:0">Presença de hoje</h2>
-<p class="mut" id="dataHoje"></p>
-<div id="listaPresenca"></div>
+<p class="mut" id="dataHoje"></p><div id="listaPresenca"></div>
 </section>
 
 <section id="viewAgenda" class="card hidden">
@@ -121,9 +133,10 @@ a{color:var(--acc);text-decoration:none}
 <div><label>Evento</label><input id="eTitulo" required placeholder="Culto dos Homens Fortes"></div>
 <div><label>Data e hora</label><input id="eData" type="datetime-local" required></div></div>
 <label>Local</label><input id="eLocal" placeholder="AD Cardoso II">
-<div class="row"><button>Adicionar evento</button></div></form>
+<div class="row" style="margin-top:12px"><button>Adicionar evento</button></div></form>
 <div id="listaEventos"></div>
 </section>
+
 <section id="viewFinancas" class="card hidden">
 <h2 style="margin-top:0">Finanças</h2>
 <p class="mut">Entradas: <b id="finEntradas">R$ 0</b> • Saídas: <b id="finSaidas">R$ 0</b> • Saldo: <b id="finSaldo">R$ 0</b></p>
@@ -132,144 +145,230 @@ a{color:var(--acc);text-decoration:none}
 <div><label>Valor (R$)</label><input id="finValor" type="number" step="0.01" min="0" required></div></div>
 <div class="grid"><div><label>Tipo</label><select id="finTipo"><option>Entrada</option><option>Saída</option></select></div>
 <div><label>Data</label><input id="finData" type="date" required></div></div>
-<div class="row"><button>Lançar</button></div></form>
+<div class="row" style="margin-top:12px"><button>Lançar</button></div></form>
 <div id="listaFinancas"></div>
 </section>
+
 <section id="viewOracao" class="card hidden">
 <h2 style="margin-top:0">Pedidos de oração</h2>
 <form id="formOracao"><label>Nome</label><input id="oNome" required>
 <label>Pedido</label><textarea id="oPedido" rows="2" required></textarea>
-<div class="row"><button>Registrar pedido</button></div></form>
+<div class="row" style="margin-top:12px"><button>Registrar pedido</button></div></form>
 <div id="listaOracoes"></div>
 </section>
-<section class="card" style="text-align:center">
-<p style="color:var(--acc);letter-spacing:3px;font-weight:700">CAMPO DE CAMPINAS</p>
+
+<section id="viewLideranca" class="card hidden">
+<div id="liderLogin">
+<h2 style="margin-top:0">🔒 Área da Liderança</h2>
+<p class="mut">Acesso restrito. Primeiro acesso: usuário <b>lideranca</b>, senha <b>1234</b> — altere depois de entrar.</p>
+<form id="formLogin"><label>Usuário</label><input id="loginUser" required>
+<label>Senha</label><input id="loginPass" type="password" required>
+<div class="row" style="margin-top:12px"><button>Entrar</button></div></form>
+</div>
+<div id="liderPainel" class="hidden">
+<p><span class="tag">MODO LIDERANÇA • LÍDER</span></p>
+<div class="row"><button class="danger" id="btnSair">Sair da Liderança</button></div>
+<h3>Painel da liderança</h3><div id="resumoLideranca"></div>
+<h3>Equipe e números de referência</h3>
+<form id="formEquipe"><div class="grid">
+<div><label>Nome</label><input id="eqNome" required></div>
+<div><label>Número / WhatsApp</label><input id="eqNumero" required placeholder="(62) 99999-9999"></div></div>
+<label>Função / referência</label><input id="eqFuncao">
+<div class="row" style="margin-top:12px"><button>Adicionar contato</button></div></form>
+<div id="listaEquipe"></div>
+<h3>Alterar credenciais</h3>
+<form id="formCredenciais"><label>Novo usuário</label><input id="novoUser" required>
+<label>Nova senha</label><input id="novaSenha" type="password" required>
+<div class="row" style="margin-top:12px"><button class="ghost">Alterar credenciais</button></div></form>
+</div>
+</section>
+
+<section class="card center">
+<p style="font-size:64px;margin:0">📖</p>
+<p><i>"Esforça-te, e tem bom ânimo; não temas, nem te espantes; porque o Senhor teu Deus é contigo."</i></p>
+<p><b style="color:var(--acc2);letter-spacing:3px">JOSUÉ 1:9</b></p>
+</section>
+
+<footer class="card center">
+<p style="color:var(--acc2);letter-spacing:3px;font-weight:800">CAMPO DE CAMPINAS</p>
 <b>HOMENS FORTES • AD CARDOSO 2</b>
 <p class="mut">📍 Rua 28 c/ 40, Bairro Cardoso 2 - Aparecida de Goiânia - GO</p>
-<p><span style="color:var(--acc)">Pastor Dirigente:</span> Pr. Valtenir Lara • Pra. Alcídia Lara</p>
-<p><i>"Esforça-te, e tem bom ânimo; não temas, nem te espantes; porque o Senhor teu Deus é contigo."</i><br><b style="color:var(--acc)">JOSUÉ 1:9</b></p>
-</section>
+<p><span style="color:var(--acc2)">Pastor Dirigente:</span> Pr. Valtenir Lara • Pra. Alcídia Lara</p>
+</footer>
 </main>
 
+<div id="modal" class="modal hidden"><div>
+<h3 id="modalTitulo" style="margin-top:0"></h3>
+<div id="modalCorpo"></div>
+<div class="row" style="margin-top:14px"><button class="ghost" id="modalFechar">Fechar</button></div>
+</div></div>
+<div id="toast-notification"></div>
+
 <script>
-const KEY='homensFortesADCardoso2';
-let db=JSON.parse(localStorage.getItem(KEY)||'{"membros":[],"presencas":{},"eventos":[],"financas":[],"oracoes":[]}');db.eventos=db.eventos||[];db.financas=db.financas||[];db.oracoes=db.oracoes||[];
 const $=id=>document.getElementById(id);
+const KEY='homensFortesADCardoso2';
+let db=JSON.parse(localStorage.getItem(KEY)||'{}');
+db={membros:[],presencas:{},eventos:[],financas:[],oracoes:[],equipe:[],credenciais:{user:'lideranca',pass:'1234'},...db};
+let liderLogado=sessionStorage.getItem('hfLider')==='1';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const hoje=()=>new Date().toISOString().slice(0,10);
-function salvar(){localStorage.setItem(KEY,JSON.stringify(db));render()}
-function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function idade(n){if(!n)return'';const h=new Date(),d=new Date(n+'T00:00');let i=h.getFullYear()-d.getFullYear();if(h<new Date(h.getFullYear(),d.getMonth(),d.getDate()))i--;return i+' anos'}
-function render(){
- const mes=new Date().getMonth()+1;
- $('stTotal').textContent=db.membros.length;
- $('stLideres').textContent=db.membros.filter(m=>m.cargo!=='Membro'&&m.cargo!=='Visitante').length;
- $('stPresenca').textContent=(db.presencas[hoje()]||[]).length;
- $('stAniv').textContent=db.membros.filter(m=>m.nasc&&+m.nasc.slice(5,7)===mes).length;
- const q=$('busca').value.toLowerCase();
- const lista=db.membros.filter(m=>!q||(m.nome+' '+m.tel+' '+m.cargo).toLowerCase().includes(q))
-  .sort((a,b)=>a.nome.localeCompare(b.nome));
- $('lista').innerHTML=lista.length?lista.map(m=>`
-  <div class="member"><div>
-   <b>${esc(m.nome)}</b><span class="tag">${esc(m.cargo)}</span>
-   <div class="mut">${esc(m.situacao)}${m.nasc?' • '+idade(m.nasc):''}${m.tel?' • '+esc(m.tel):''}</div>
-   ${m.endereco?`<div class="mut">${esc(m.endereco)}</div>`:''}
-   ${m.cpf?`<div class="mut">CPF: ${esc(m.cpf)}${m.rg?' • RG: '+esc(m.rg):''}</div>`:''}
-   ${m.ultimaVisita?`<div><span class="tag">Última Visita: ${esc(m.ultimaVisita.split('-').reverse().join('/'))}</span></div>`:''}
-   ${(m.camiseta||m.calca||m.calcado)?`<div><span class="tag">🎁 Camiseta ${esc(m.camiseta)} • Calça ${esc(m.calca)} • Calçado ${esc(m.calcado)}</span></div>`:''}
-   ${m.oracao?`<div class="mut"><b style="color:var(--acc)">Sugestão / Oração:</b> ${esc(m.oracao)}</div>`:''}
-   ${m.obs?`<div class="mut">${esc(m.obs)}</div>`:''}
-   ${m.tel?`<a href="https://wa.me/55${m.tel.replace(/\D/g,'')}" target="_blank" rel="noopener">Chamar no WhatsApp</a>`:''}
-  </div><div class="actions">
-   <button class="ghost small" onclick="visita('${m.id}')">Registrar Visita Hoje</button>
-   <button class="ghost small" onclick="aniversario('${m.id}')">Post Aniversário</button>
-   ${m.endereco?`<a class="tag" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(m.endereco)}">Rota Maps</a>`:''}
-   <button class="ghost small" onclick="editar('${m.id}')">Editar</button>
-   <button class="ghost small" onclick="excluir('${m.id}')">Excluir</button>
-  </div></div>`).join(''):'<p class="mut">Nenhum membro encontrado. Cadastre o primeiro na aba Cadastrar.</p>';
- $('dataHoje').textContent=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
- const presentes=db.presencas[hoje()]||[];
- $('listaPresenca').innerHTML=db.membros.length?db.membros.slice().sort((a,b)=>a.nome.localeCompare(b.nome)).map(m=>`
-  <div class="member"><div><b>${esc(m.nome)}</b><span class="tag">${esc(m.cargo)}</span></div>
-  <button class="${presentes.includes(m.id)?'':'ghost'} small" onclick="presenca('${m.id}')">${presentes.includes(m.id)?'Presente ✓':'Marcar'}</button></div>`).join('')
-  :'<p class="mut">Cadastre membros primeiro.</p>';
-}
-function mostrar(v){['Membros','Cadastro','Presenca','Agenda','Financas','Oracao'].forEach(x=>{$('view'+x).classList.toggle('hidden',x!==v);$('tab'+x).classList.toggle('ghost',x!==v)})}
-$('tabMembros').onclick=()=>mostrar('Membros');
-$('tabCadastro').onclick=()=>mostrar('Cadastro');
-$('tabPresenca').onclick=()=>mostrar('Presenca');
-$('tabAgenda').onclick=()=>mostrar('Agenda');
-$('tabFinancas').onclick=()=>mostrar('Financas');
-$('tabOracao').onclick=()=>mostrar('Oracao');
-$('busca').oninput=render;
-$('form').onsubmit=e=>{e.preventDefault();
- const m={id:$('fId').value||Date.now().toString(),nome:$('fNome').value.trim(),tel:$('fTel').value.trim(),
- nasc:$('fNasc').value,cargo:$('fCargo').value,situacao:$('fSituacao').value,
- endereco:$('fEndereco').value.trim(),obs:$('fObs').value.trim(),cpf:$('fCpf').value.trim(),rg:$('fRg').value.trim(),cep:$('fCep').value.trim(),camiseta:$('fCamiseta').value.trim(),calca:$('fCalca').value.trim(),calcado:$('fCalcado').value.trim(),oracao:$('fOracao').value.trim(),ultimaVisita:(db.membros.find(x=>x.id===($('fId').value))||{}).ultimaVisita||'',foto:window._foto||'',fotoFamilia:window._fotoFamilia||''};
- const i=db.membros.findIndex(x=>x.id===m.id);
- if(i>=0)db.membros[i]=m;else db.membros.push(m);
- limpar();salvar();mostrar('Membros')};
-function limpar(){$('form').reset();$('fId').value='';$('formTitulo').textContent='Novo membro'}
-$('btnLimpar').onclick=limpar;
-window.editar=id=>{const m=db.membros.find(x=>x.id===id);if(!m)return;
- $('fId').value=m.id;$('fNome').value=m.nome;$('fTel').value=m.tel;$('fNasc').value=m.nasc;
- $('fCargo').value=m.cargo;$('fSituacao').value=m.situacao;$('fEndereco').value=m.endereco;$('fObs').value=m.obs;
- $('fCpf').value=m.cpf||'';$('fRg').value=m.rg||'';$('fCep').value=m.cep||'';$('fCamiseta').value=m.camiseta||'';$('fCalca').value=m.calca||'';$('fCalcado').value=m.calcado||'';$('fOracao').value=m.oracao||'';window._foto=m.foto||'';window._fotoFamilia=m.fotoFamilia||'';$('formTitulo').textContent='Editar membro';mostrar('Cadastro')};
-window.excluir=id=>{const m=db.membros.find(x=>x.id===id);
- if(confirm('Excluir '+m.nome+'?')){db.membros=db.membros.filter(x=>x.id!==id);salvar()}};
-window.presenca=id=>{const d=hoje();db.presencas[d]=db.presencas[d]||[];
- const i=db.presencas[d].indexOf(id);
- if(i>=0)db.presencas[d].splice(i,1);else db.presencas[d].push(id);salvar()};
-$('btnExportar').onclick=()=>{const a=document.createElement('a');
- a.href=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}));
- a.download='homens-fortes-backup.json';a.click()};
-$('btnImportar').onclick=()=>$('fileImportar').click();
-$('fileImportar').onchange=e=>{const f=e.target.files[0];if(!f)return;
- f.text().then(t=>{try{const d=JSON.parse(t);if(!Array.isArray(d.membros))throw 0;
- db=d;salvar();alert('Backup importado com sucesso.')}catch(_){alert('Arquivo inválido.')}})};
-
 const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
-function renderExtra(){
- $('listaEventos').innerHTML=db.eventos.slice().sort((a,b)=>a.data.localeCompare(b.data)).map(e=>`
-  <div class="member"><div><b>${esc(e.titulo)}</b><div class="mut">${new Date(e.data).toLocaleString('pt-BR')} ${e.local?'• '+esc(e.local):''}</div></div>
-  <button class="ghost small" onclick="apagar('eventos','${e.id}')">Excluir</button></div>`).join('')||'<p class="mut">Nenhum evento.</p>';
- const en=db.financas.filter(f=>f.tipo==='Entrada').reduce((a,f)=>a+f.valor,0);
- const sa=db.financas.filter(f=>f.tipo==='Saída').reduce((a,f)=>a+f.valor,0);
- $('finEntradas').textContent=brl(en);$('finSaidas').textContent=brl(sa);$('finSaldo').textContent=brl(en-sa);
- $('listaFinancas').innerHTML=db.financas.slice().sort((a,b)=>b.data.localeCompare(a.data)).map(f=>`
-  <div class="member"><div><b>${esc(f.desc)}</b><span class="tag">${esc(f.tipo)}</span>
-  <div class="mut">${f.data.split('-').reverse().join('/')} • ${brl(f.valor)}</div></div>
-  <button class="ghost small" onclick="apagar('financas','${f.id}')">Excluir</button></div>`).join('')||'<p class="mut">Nenhum lançamento.</p>';
- $('listaOracoes').innerHTML=db.oracoes.slice().reverse().map(o=>`
-  <div class="member"><div><b>${esc(o.nome)}</b><div class="mut">${esc(o.pedido)}</div></div>
-  <button class="ghost small" onclick="apagar('oracoes','${o.id}')">Excluir</button></div>`).join('')||'<p class="mut">Nenhum pedido.</p>';
-}
-window.apagar=(k,id)=>{db[k]=db[k].filter(x=>x.id!==id);salvar()};
-$('formEvento').onsubmit=e=>{e.preventDefault();db.eventos.push({id:Date.now().toString(),titulo:$('eTitulo').value,data:$('eData').value,local:$('eLocal').value});e.target.reset();salvar()};
-$('formFinanca').onsubmit=e=>{e.preventDefault();db.financas.push({id:Date.now().toString(),desc:$('finDesc').value,valor:+$('finValor').value,tipo:$('finTipo').value,data:$('finData').value});e.target.reset();salvar()};
-$('formOracao').onsubmit=e=>{e.preventDefault();db.oracoes.push({id:Date.now().toString(),nome:$('oNome').value,pedido:$('oPedido').value});e.target.reset();salvar()};
-
-window.visita=id=>{const m=db.membros.find(x=>x.id===id);m.ultimaVisita=hoje();salvar()};
-window.aniversario=id=>{const m=db.membros.find(x=>x.id===id);const c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d');
-x.fillStyle='#04121f';x.fillRect(0,0,1080,1350);x.strokeStyle='#19c8ee';x.lineWidth=6;x.strokeRect(40,40,1000,1270);
-x.fillStyle='#19c8ee';x.font='bold 54px sans-serif';x.textAlign='center';x.fillText('HOMENS FORTES',540,180);
-x.fillStyle='#fff';x.font='bold 92px sans-serif';x.fillText('FELIZ',540,420);x.fillText('ANIVERSÁRIO!',540,530);
-x.font='bold 64px sans-serif';x.fillText(m.nome,540,760);
-x.fillStyle='#9fc6d8';x.font='40px sans-serif';x.fillText('AD Cardoso 2 • Campo de Campinas',540,900);
-x.fillText('"Esforça-te, e tem bom ânimo" — Josué 1:9',540,1080);
-const a=document.createElement('a');a.download='aniversario-'+m.nome+'.png';a.href=c.toDataURL();a.click()};
-$('btnBuscarCpf').onclick=()=>{const cpf=$('buscaCpf').value.replace(/\D/g,'');
- const m=db.membros.find(x=>(x.cpf||'').replace(/\D/g,'')===cpf&&cpf);
- if(m)editar(m.id);else alert('Cadastro não encontrado neste aparelho. Preencha o cadastro abaixo.')};
-$('btnCep').onclick=async()=>{const cep=$('fCep').value.replace(/\D/g,'');if(cep.length!==8)return alert('Digite um CEP válido.');
- try{const r=await fetch('https://viacep.com.br/ws/'+cep+'/json/');const d=await r.json();
- if(d.erro)throw 0;$('fEndereco').value=[d.logradouro,d.bairro,d.localidade+' - '+d.uf].filter(Boolean).join(', ')}
- catch(_){alert('CEP não encontrado.')}};
+function toast(msg){const t=$('toast-notification');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}
+function salvar(msg){localStorage.setItem(KEY,JSON.stringify(db));render();if(msg)toast(msg)}
+function mostrar(v){['Membros','Cadastro','Presenca','Agenda','Financas','Oracao','Lideranca'].forEach(x=>$('view'+x).classList.toggle('hidden',x!==v));
+document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('ghost',b.dataset.view!==v));window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>mostrar(b.dataset.view));
+$('btnLiderancaTopo').onclick=()=>mostrar('Lideranca');
+function mascaraTel(v){v=v.replace(/\D/g,'').slice(0,11);if(v.length>6)return`(${v.slice(0,2)}) ${v.slice(2,7)}-${v.slice(7)}`;if(v.length>2)return`(${v.slice(0,2)}) ${v.slice(2)}`;return v}
+$('fTelefone').oninput=e=>e.target.value=mascaraTel(e.target.value);
+$('eqNumero').oninput=e=>e.target.value=mascaraTel(e.target.value);
+function mascaraCpf(v){v=v.replace(/\D/g,'').slice(0,11);return v.replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d{1,2})$/,'$1-$2')}
+$('fCpf').oninput=e=>e.target.value=mascaraCpf(e.target.value);
+$('buscaCpf').oninput=e=>e.target.value=mascaraCpf(e.target.value);
+$('fCep').oninput=e=>{let v=e.target.value.replace(/\D/g,'').slice(0,8);e.target.value=v.length>5?v.slice(0,5)+'-'+v.slice(5):v};
 function lerFoto(input,key){input.onchange=()=>{const f=input.files[0];if(!f)return;const r=new FileReader();r.onload=()=>window[key]=r.result;r.readAsDataURL(f)}}
 lerFoto($('fFoto'),'_foto');lerFoto($('fFotoFamilia'),'_fotoFamilia');
-let lider=false;$('btnLideranca').onclick=()=>{lider=!lider;
- $('btnLideranca').textContent=lider?'MODO LIDERANÇA • LÍDER — Sair da Liderança':'🔒 Área da Liderança';
- document.querySelectorAll('#viewFinancas,#viewPresenca').forEach(e=>e.style.outline=lider?'2px solid var(--acc)':'')};
-const _render=render;render=function(){_render();renderExtra()};render();
+$('btnCep').onclick=async()=>{const cep=$('fCep').value.replace(/\D/g,'');if(cep.length!==8)return toast('Digite um CEP válido.');
+try{const r=await fetch('https://viacep.com.br/ws/'+cep+'/json/');const d=await r.json();if(d.erro)throw 0;
+$('fEndereco').value=[d.logradouro,d.bairro,d.localidade+' - '+d.uf].filter(Boolean).join(', ');toast('Endereço preenchido pelo CEP.')}
+catch(_){toast('CEP não encontrado.')}};
+$('formMembro').onsubmit=e=>{e.preventDefault();
+const tel=$('fTelefone').value.replace(/\D/g,'');
+if(tel.length<10)return toast('Telefone inválido. Confira o número.');
+const antigo=db.membros.find(x=>x.id===$('fId').value)||{};
+const m={...antigo,id:$('fId').value||Date.now().toString(),nome:$('fNome').value.trim(),cpf:$('fCpf').value,rg:$('fRg').value.trim(),
+telefone:$('fTelefone').value,nascimento:$('fNascimento').value,endereco:$('fEndereco').value.trim(),cep:$('fCep').value,
+funcao:$('fFuncao').value,status:$('fStatus').value,camiseta:$('fCamiseta').value.trim(),calca:$('fCalca').value.trim(),
+calcado:$('fCalcado').value.trim(),oracao:$('fOracao').value.trim(),obs:$('fObs').value.trim(),
+foto:window._foto||antigo.foto||'',fotoFamilia:window._fotoFamilia||antigo.fotoFamilia||''};
+if($('fId').value)db.membros=db.membros.map(x=>x.id===m.id?m:x);else db.membros.push(m);
+e.target.reset();$('fId').value='';window._foto=window._fotoFamilia='';$('formTitulo').textContent='Cadastrar membro';
+salvar('Cadastro salvo com sucesso!');mostrar('Membros')};
+$('btnLimpar').onclick=()=>{$('formMembro').reset();$('fId').value='';toast('Campos limpos.')};
+window.editar=id=>{const m=db.membros.find(x=>x.id===id);if(!m)return;
+$('fId').value=m.id;$('fNome').value=m.nome;$('fCpf').value=m.cpf||'';$('fRg').value=m.rg||'';$('fTelefone').value=m.telefone||'';
+$('fNascimento').value=m.nascimento||'';$('fEndereco').value=m.endereco||'';$('fCep').value=m.cep||'';$('fFuncao').value=m.funcao||'Membro';
+$('fStatus').value=m.status||'Ativo';$('fCamiseta').value=m.camiseta||'';$('fCalca').value=m.calca||'';$('fCalcado').value=m.calcado||'';
+$('fOracao').value=m.oracao||'';$('fObs').value=m.obs||'';window._foto=m.foto||'';window._fotoFamilia=m.fotoFamilia||'';
+$('formTitulo').textContent='Editar membro';mostrar('Cadastro')};
+window.excluir=id=>{if(confirm('Excluir este membro?')){db.membros=db.membros.filter(x=>x.id!==id);salvar('Cadastro excluído.')}};
+window.visita=id=>{const m=db.membros.find(x=>x.id===id);m.ultimaVisita=hoje();salvar('Visita registrada hoje.')};
+$('btnBuscarCpf').onclick=()=>{const cpf=$('buscaCpf').value.replace(/\D/g,'');
+const m=db.membros.find(x=>(x.cpf||'').replace(/\D/g,'')===cpf&&cpf);
+if(m)editar(m.id);else{toast('Cadastro não encontrado neste aparelho. Preencha o cadastro.');mostrar('Cadastro')}};
+function abrirModal(titulo,html){$('modalTitulo').textContent=titulo;$('modalCorpo').innerHTML=html;$('modal').classList.remove('hidden')}
+$('modalFechar').onclick=()=>$('modal').classList.add('hidden');
+window.whats=id=>{const m=db.membros.find(x=>x.id===id);const num='55'+m.telefone.replace(/\D/g,'');
+abrirModal('WhatsApp — '+m.nome,`<label>Mensagem</label><textarea id="msgWhats" rows="4">Olá, ${esc(m.nome.split(' ')[0])}! Aqui é da liderança dos Homens Fortes - AD Cardoso II. Queremos te convidar para o nosso próximo encontro. Contamos contigo!</textarea>
+<div class="row" style="margin-top:12px"><button id="enviarWhats">Abrir WhatsApp</button></div>`);
+$('enviarWhats').onclick=()=>window.open('https://wa.me/'+num+'?text='+encodeURIComponent($('msgWhats').value),'_blank')};
+window.rota=id=>{const m=db.membros.find(x=>x.id===id);
+abrirModal('Rota Maps — '+m.nome,`<p class="mut">${esc(m.endereco||'Sem endereço cadastrado.')}</p>
+<div class="row"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(m.endereco||'')}">Ver Rota no Google Maps</a></div>`)};
+window.cartao=id=>{const m=db.membros.find(x=>x.id===id);const c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d');
+x.fillStyle='#030712';x.fillRect(0,0,1080,1350);x.strokeStyle='#0ea5e9';x.lineWidth=6;x.strokeRect(40,40,1000,1270);
+x.textAlign='center';x.fillStyle='#38bdf8';x.font='bold 52px sans-serif';x.fillText('HOMENS FORTES',540,180);
+x.fillStyle='#fff';x.font='bold 76px sans-serif';x.fillText('FELIZ ANIVERSÁRIO!',540,420);
+x.font='bold 64px sans-serif';x.fillText(m.nome,540,640);
+x.fillStyle='#94a3b8';x.font='40px sans-serif';x.fillText('AD Cardoso 2 • Campo de Campinas',540,820);
+x.fillText(m.funcao+' • '+m.telefone,540,900);
+x.fillText('"Esforça-te, e tem bom ânimo" — Josué 1:9',540,1080);
+const a=document.createElement('a');a.download='cartao-'+m.nome+'.png';a.href=c.toDataURL();a.click();toast('Cartão gerado e baixado.')};
+function iniciais(n){return n.split(' ').filter(Boolean).slice(0,2).map(p=>p[0]).join('').toUpperCase()}
+function renderMembros(){
+const q=$('busca').value.toLowerCase(),fs=$('filtroStatus').value,ff=$('filtroFuncao').value;
+const lista=db.membros.filter(m=>(!q||(m.nome+' '+m.telefone+' '+m.funcao).toLowerCase().includes(q))&&(!fs||m.status===fs)&&(!ff||m.funcao===ff));
+$('listaMembros').innerHTML=lista.map(m=>`<div class="member"><div class="flex">
+<div class="avatar">${m.foto?`<img src="${m.foto}" alt="">`:esc(iniciais(m.nome))}</div>
+<div><h3>${esc(m.nome)}</h3>
+<span class="tag">${esc(m.funcao)}</span> <span class="tag">${esc(m.status)}</span>
+${m.cpf?`<div class="mut">CPF: ${esc(m.cpf)}${m.rg?' • RG: '+esc(m.rg):''}</div>`:''}
+${m.nascimento?`<div class="mut">Nascimento: ${m.nascimento.split('-').reverse().join('/')}</div>`:''}
+<div class="mut">Tel: ${esc(m.telefone)}</div>
+${m.endereco?`<div class="mut">${esc(m.endereco)}${m.cep?', CEP '+esc(m.cep):''}</div>`:''}
+${m.ultimaVisita?`<div><span class="tag">Última Visita: ${m.ultimaVisita.split('-').reverse().join('/')}</span></div>`:''}
+${(m.camiseta||m.calca||m.calcado)?`<div><span class="tag">🎁 Camiseta ${esc(m.camiseta)} • Calça ${esc(m.calca)} • Calçado ${esc(m.calcado)}</span></div>`:''}
+${m.oracao?`<div class="mut"><b style="color:var(--acc2)">Sugestão / Oração:</b> ${esc(m.oracao)}</div>`:''}
+${m.obs?`<div class="mut">${esc(m.obs)}</div>`:''}
+</div></div>
+<div class="actions">
+<button class="green small" onclick="whats('${m.id}')">WhatsApp</button>
+<button class="small" onclick="rota('${m.id}')">Rota Maps</button>
+<button class="ghost small" onclick="visita('${m.id}')">Registrar Visita Hoje</button>
+<button class="gold small" onclick="cartao('${m.id}')">Post Aniversário</button>
+<button class="ghost small" onclick="editar('${m.id}')">Editar</button>
+<button class="danger small" onclick="excluir('${m.id}')">Excluir</button>
+</div></div>`).join('')||'<p class="mut">Nenhum membro encontrado.</p>'}
+['busca','filtroStatus','filtroFuncao'].forEach(id=>$(id).oninput=renderMembros);
+function render(){
+$('stMembros').textContent=db.membros.filter(m=>m.status==='Ativo'||m.status==='Liderança').length;
+$('stLideranca').textContent=db.membros.filter(m=>m.status==='Liderança').length;
+$('stPresentes').textContent=(db.presencas[hoje()]||[]).length;
+const mes=new Date().getMonth()+1;
+$('stAniversarios').textContent=db.membros.filter(m=>m.nascimento&&+m.nascimento.slice(5,7)===mes).length;
+const funcoes=[...new Set(db.membros.map(m=>m.funcao))];
+const atual=$('filtroFuncao').value;
+$('filtroFuncao').innerHTML='<option value="">Todas as funções</option>'+funcoes.map(f=>`<option ${f===atual?'selected':''}>${esc(f)}</option>`).join('');
+renderMembros();
+$('dataHoje').textContent=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const presentes=db.presencas[hoje()]||[];
+$('listaPresenca').innerHTML=db.membros.map(m=>`<div class="member"><div class="row">
+<span style="flex:2"><b>${esc(m.nome)}</b> <span class="mut">${esc(m.funcao)}</span></span>
+<button class="${presentes.includes(m.id)?'green':'ghost'} small" onclick="presenca('${m.id}')">${presentes.includes(m.id)?'Presente ✓':'Marcar presença'}</button>
+</div></div>`).join('')||'<p class="mut">Cadastre membros primeiro.</p>';
+$('listaEventos').innerHTML=db.eventos.slice().sort((a,b)=>a.data.localeCompare(b.data)).map(e=>`<div class="member"><div class="row">
+<span style="flex:2"><b>${esc(e.titulo)}</b><div class="mut">${new Date(e.data).toLocaleString('pt-BR')}${e.local?' • '+esc(e.local):''}</div></span>
+<button class="ghost small" onclick="apagar('eventos','${e.id}')">Excluir</button></div></div>`).join('')||'<p class="mut">Nenhum evento.</p>';
+const en=db.financas.filter(f=>f.tipo==='Entrada').reduce((a,f)=>a+f.valor,0);
+const sa=db.financas.filter(f=>f.tipo==='Saída').reduce((a,f)=>a+f.valor,0);
+$('finEntradas').textContent=brl(en);$('finSaidas').textContent=brl(sa);$('finSaldo').textContent=brl(en-sa);
+$('listaFinancas').innerHTML=db.financas.slice().sort((a,b)=>b.data.localeCompare(a.data)).map(f=>`<div class="member"><div class="row">
+<span style="flex:2"><b>${esc(f.desc)}</b> <span class="tag">${esc(f.tipo)}</span><div class="mut">${f.data.split('-').reverse().join('/')} • ${brl(f.valor)}</div></span>
+<button class="ghost small" onclick="apagar('financas','${f.id}')">Excluir</button></div></div>`).join('')||'<p class="mut">Nenhum lançamento.</p>';
+$('listaOracoes').innerHTML=db.oracoes.slice().reverse().map(o=>`<div class="member"><div class="row">
+<span style="flex:2"><b>${esc(o.nome)}</b><div class="mut">${esc(o.pedido)}</div></span>
+<button class="ghost small" onclick="apagar('oracoes','${o.id}')">Excluir</button></div></div>`).join('')||'<p class="mut">Nenhum pedido.</p>';
+$('liderLogin').classList.toggle('hidden',liderLogado);
+$('liderPainel').classList.toggle('hidden',!liderLogado);
+if(liderLogado){
+const porStatus={},porFuncao={};
+db.membros.forEach(m=>{porStatus[m.status]=(porStatus[m.status]||0)+1;porFuncao[m.funcao]=(porFuncao[m.funcao]||0)+1});
+const aniversariantes=db.membros.filter(m=>m.nascimento&&+m.nascimento.slice(5,7)===mes);
+$('resumoLideranca').innerHTML=`<p class="mut">Total: <b>${db.membros.length}</b> membros</p>
+<p class="mut">Por status: ${Object.entries(porStatus).map(([k,v])=>esc(k)+': '+v).join(' • ')||'—'}</p>
+<p class="mut">Por função: ${Object.entries(porFuncao).map(([k,v])=>esc(k)+': '+v).join(' • ')||'—'}</p>
+<p class="mut">Aniversariantes do mês: ${aniversariantes.map(m=>esc(m.nome)).join(', ')||'nenhum'}</p>
+<p class="mut">Em acompanhamento: ${db.membros.filter(m=>m.status==='Em acompanhamento').map(m=>esc(m.nome)).join(', ')||'nenhum'}</p>`;
+$('listaEquipe').innerHTML=db.equipe.map(c=>`<div class="member"><div class="row">
+<span style="flex:2"><b>${esc(c.nome)}</b> <span class="tag">${c.ativo?'Ativo':'Desativado'}</span>
+<div class="mut">${esc(c.numero)}${c.funcao?' • '+esc(c.funcao):''}</div></span>
+<a class="btn green small" target="_blank" rel="noopener" href="https://wa.me/55${c.numero.replace(/\D/g,'')}">WhatsApp</a>
+<button class="ghost small" onclick="alternarEquipe('${c.id}')">${c.ativo?'Desativar':'Ativar'}</button>
+<button class="danger small" onclick="apagar('equipe','${c.id}')">Excluir</button>
+</div></div>`).join('')||'<p class="mut">Nenhum contato da equipe.</p>'}}
+window.presenca=id=>{const d=hoje();db.presencas[d]=db.presencas[d]||[];
+db.presencas[d]=db.presencas[d].includes(id)?db.presencas[d].filter(x=>x!==id):[...db.presencas[d],id];salvar()};
+window.apagar=(k,id)=>{db[k]=db[k].filter(x=>x.id!==id);salvar('Item excluído.')};
+window.alternarEquipe=id=>{const c=db.equipe.find(x=>x.id===id);c.ativo=!c.ativo;salvar(c.ativo?'Contato ativado.':'Contato desativado.')};
+$('formEvento').onsubmit=e=>{e.preventDefault();db.eventos.push({id:Date.now().toString(),titulo:$('eTitulo').value,data:$('eData').value,local:$('eLocal').value});e.target.reset();salvar('Evento adicionado.')};
+$('formFinanca').onsubmit=e=>{e.preventDefault();db.financas.push({id:Date.now().toString(),desc:$('finDesc').value,valor:+$('finValor').value,tipo:$('finTipo').value,data:$('finData').value});e.target.reset();salvar('Lançamento salvo.')};
+$('formOracao').onsubmit=e=>{e.preventDefault();db.oracoes.push({id:Date.now().toString(),nome:$('oNome').value,pedido:$('oPedido').value});e.target.reset();salvar('Pedido registrado.')};
+$('formEquipe').onsubmit=e=>{e.preventDefault();db.equipe.push({id:Date.now().toString(),nome:$('eqNome').value.trim(),numero:$('eqNumero').value,funcao:$('eqFuncao').value.trim(),ativo:true});e.target.reset();salvar('Contato da equipe adicionado.')};
+$('formLogin').onsubmit=e=>{e.preventDefault();
+if($('loginUser').value===db.credenciais.user&&$('loginPass').value===db.credenciais.pass){
+liderLogado=true;sessionStorage.setItem('hfLider','1');render();toast('Bem-vindo à Área da Liderança.')}
+else toast('Usuário ou senha incorretos.')};
+$('btnSair').onclick=()=>{liderLogado=false;sessionStorage.removeItem('hfLider');render();toast('Sessão da liderança bloqueada.')};
+$('formCredenciais').onsubmit=e=>{e.preventDefault();db.credenciais={user:$('novoUser').value.trim(),pass:$('novaSenha').value};e.target.reset();salvar('Credenciais alteradas.')};
+function baixar(nome,conteudo,tipo){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([conteudo],{type:tipo}));a.download=nome;a.click()}
+$('btnExportarJson').onclick=()=>{baixar('homens-fortes-backup.json',JSON.stringify(db,null,2),'application/json');toast('Backup JSON exportado.')};
+$('btnExportarCsv').onclick=()=>{const linhas=[['Nome','CPF','Telefone','Função','Status','Endereço','Nascimento'],
+...db.membros.map(m=>[m.nome,m.cpf||'',m.telefone,m.funcao,m.status,m.endereco||'',m.nascimento||''])];
+baixar('homens-fortes-membros.csv',linhas.map(l=>l.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(';')).join('\n'),'text/csv');toast('CSV exportado.')};
+$('importar').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
+r.onload=()=>{try{db={...db,...JSON.parse(r.result)};salvar('Backup importado com sucesso.')}catch(_){toast('Arquivo de backup inválido.')}};
+r.readAsText(f)};
+render();
 </script>
 </body>
 </html>
