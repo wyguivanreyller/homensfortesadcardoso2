@@ -61,8 +61,9 @@ clip-path:polygon(0 10px,10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 
 <section class="card" id="planoCard" style="display:none">
 <h2 style="color:var(--acc2)">O TEU PLANEJAMENTO 2027</h2>
 <div id="plano"></div>
-<p class="mut">Guarda este planejamento. Envia-o para o teu e-mail com o botão abaixo.</p>
-<button id="btnEmail">ENVIAR PARA O MEU E-MAIL</button>
+<p class="mut">Guarda o teu planejamento: baixa ou partilha.</p>
+<button id="btnBaixar">⬇ BAIXAR O PLANEJAMENTO</button>
+<button id="btnPartilhar" style="margin-top:12px">↗ PARTILHAR</button>
 </section>
 <footer class="center mut"><p>“Porque eu bem sei os pensamentos que penso de vós, diz o SENHOR; pensamentos de paz, e não de mal, para vos dar o fim que esperais.” — Jeremias 29:11</p>
 <p>Rua 28 c/ 40, Bairro Cardoso 2 - Aparecida de Goiânia - GO</p></footer>
@@ -100,7 +101,9 @@ Declara todos os dias: "Em 2027, eu estou assentado na mesa do Criador. Deus cri
 — AD Cardoso 2 • Campo de Campinas`;
 $('plano').textContent=texto;$('planoCard').style.display='block';$('plano').style.display='block';
 $('planoCard').scrollIntoView({behavior:'smooth'})};
-$('btnEmail').onclick=()=>{location.href='mailto:'+encodeURIComponent($('email').value)+
-'?subject='+encodeURIComponent('O meu Planejamento 2027 — AD Cardoso 2 • Campo de Campinas')+
-'&body='+encodeURIComponent(texto)};
+$('btnBaixar').onclick=()=>{const a=document.createElement('a');
+a.href=URL.createObjectURL(new Blob([texto],{type:'text/plain;charset=utf-8'}));
+a.download='planejamento-2027.txt';a.click()};
+$('btnPartilhar').onclick=async()=>{if(navigator.share){try{await navigator.share({title:'O meu Planejamento 2027',text:texto})}catch(e){}}
+else{await navigator.clipboard.writeText(texto);alert('Planejamento copiado! Cola onde quiseres.')}};
 </script></body></html>
