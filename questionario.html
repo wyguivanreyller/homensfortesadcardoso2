@@ -118,10 +118,10 @@ Declara todos os dias: "Em 2027, eu estou assentado(a) na mesa do Criador. Deus 
 $('plano').textContent=texto;$('planoCard').style.display='block';$('plano').style.display='block';
 $('planoCard').scrollIntoView({behavior:'smooth'})};
 $('btnWhats').onclick=async()=>{const doc=gerarPDF();
-const blob=doc.output('blob');const file=new File([blob],'planejamento-2027.pdf',{type:'application/pdf'});
+const blob=doc.output('blob');const file=new File([blob],nomePDF(),{type:'application/pdf'});
 try{if(navigator.share){await navigator.share({files:[file],title:'O meu Planejamento 2027'});return}}catch(e){if(e&&e.name==='AbortError')return}
-doc.save('planejamento-2027.pdf');
-alert('O teu PDF foi baixado. Abre o WhatsApp e anexa o ficheiro planejamento-2027.pdf.')};
+doc.save(nomePDF());
+alert('O teu PDF foi baixado. Abre o WhatsApp e anexa o ficheiro.')};
 function gerarPDF(){const {jsPDF}=window.jspdf;const doc=new jsPDF();
 doc.setFillColor(5,5,8);doc.rect(0,0,210,297,'F');
 doc.setDrawColor(212,175,55);doc.setLineWidth(1.2);doc.rect(7,7,196,283);
@@ -141,7 +141,8 @@ if(/^(AS TUAS RESPOSTAS|ESTRATÉGIA)/.test(l)){doc.setTextColor(245,215,110);doc
 else{doc.setTextColor(255,255,255);doc.setFont('times','normal')}
 doc.text(l,15,y);y+=5.4}
 return doc}
-$('btnBaixar').onclick=()=>gerarPDF().save('planejamento-2027.pdf');
+function nomePDF(){const n=($('nome').value||'').trim();return 'Assentados na Mesa do Criador - '+n+' - AD Cardoso 2 - Planejamento 2027.pdf'}
+$('btnBaixar').onclick=()=>gerarPDF().save(nomePDF());
 $('btnPartilhar').onclick=async()=>{if(navigator.share){try{await navigator.share({title:'O meu Planejamento 2027',text:texto})}catch(e){}}
 else{await navigator.clipboard.writeText(texto);alert('Planejamento copiado! Cola onde quiseres.')}};
 </script></body></html>
