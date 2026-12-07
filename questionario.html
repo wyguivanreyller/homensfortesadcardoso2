@@ -125,20 +125,20 @@ $('btnBaixar').onclick=()=>{const {jsPDF}=window.jspdf;const doc=new jsPDF();
 doc.setFillColor(5,5,8);doc.rect(0,0,210,297,'F');
 doc.setDrawColor(212,175,55);doc.setLineWidth(1.2);doc.rect(7,7,196,283);
 doc.setLineWidth(.4);doc.rect(10,10,190,277);
-try{const img=document.querySelector('header img');if(img)doc.addImage(img.src,'JPEG',88,13,34,49)}catch(e){}
+try{const img=document.querySelector('header img');if(img)doc.addImage(img.src,'JPEG',92,12,26,37)}catch(e){}
 doc.setTextColor(245,215,110);doc.setFont('times','bold');doc.setFontSize(16);
-doc.text('ASSENTADOS NA MESA DO CRIADOR',105,69,{align:'center'});
+doc.text('ASSENTADOS NA MESA DO CRIADOR',105,56,{align:'center'});
 doc.setFontSize(11);doc.setTextColor(255,255,255);
-doc.text('O Segredo do Aperfeiçoamento para 2027',105,75,{align:'center'});
-doc.setTextColor(212,175,55);doc.text('AD Cardoso 2 • Uma Igreja Acolhedora',105,80.5,{align:'center'});
-doc.setDrawColor(212,175,55);doc.line(28,84,182,84);
-doc.setFont('times','normal');doc.setFontSize(11.5);
+doc.text('O Segredo do Aperfeiçoamento para 2027',105,62,{align:'center'});
+doc.setTextColor(212,175,55);doc.text('AD Cardoso 2 • Uma Igreja Acolhedora',105,67.5,{align:'center'});
+doc.setDrawColor(212,175,55);doc.line(28,70,182,70);
+doc.setFont('times','normal');doc.setFontSize(13);
 const corpo=texto.split(String.fromCharCode(10)).slice(3).join(String.fromCharCode(10));
-const linhas=doc.splitTextToSize(corpo,176);
-let y=90;for(const l of linhas){
+const linhas=doc.splitTextToSize(corpo,180);
+let y=76;for(const l of linhas){
 if(/^(AS TUAS RESPOSTAS|ESTRATÉGIA)/.test(l)){doc.setTextColor(245,215,110);doc.setFont('times','bold');y+=2}
 else{doc.setTextColor(255,255,255);doc.setFont('times','normal')}
-doc.text(l,17,y);y+=4.6}
+doc.text(l,15,y);y+=5.4}
 doc.save('planejamento-2027.pdf')};
 $('btnPartilhar').onclick=async()=>{if(navigator.share){try{await navigator.share({title:'O meu Planejamento 2027',text:texto})}catch(e){}}
 else{await navigator.clipboard.writeText(texto);alert('Planejamento copiado! Cola onde quiseres.')}};
