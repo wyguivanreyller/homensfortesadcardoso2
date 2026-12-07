@@ -117,11 +117,15 @@ Declara todos os dias: "Em 2027, eu estou assentado(a) na mesa do Criador. Deus 
 "Porque eu bem sei os pensamentos que penso de vós, diz o SENHOR; pensamentos de paz, e não de mal, para vos dar o fim que esperais." — Jeremias 29:11`;
 $('plano').textContent=texto;$('planoCard').style.display='block';$('plano').style.display='block';
 $('planoCard').scrollIntoView({behavior:'smooth'})};
-$('btnWhats').onclick=()=>{let n=$('whats').value.replace(/\D/g,'');
-if(n.length<10){alert('Escreve o teu WhatsApp com DDD no início do questionário.');return}
-if(!n.startsWith('55'))n='55'+n;
-window.open('https://wa.me/'+n+'?text='+encodeURIComponent(texto),'_blank')};
-$('btnBaixar').onclick=()=>{const {jsPDF}=window.jspdf;const doc=new jsPDF();
+$('btnWhats').onclick=async()=>{const doc=gerarPDF();
+const blob=doc.output('blob');const file=new File([blob],'planejamento-2027.pdf',{type:'application/pdf'});
+if(navigator.canShare&&navigator.canShare({files:[file]})){
+try{await navigator.share({files:[file],title:'O meu Planejamento 2027',text:'O meu planejamento 2027 — Assentados na Mesa do Criador'})}catch(e){}}
+else{doc.save('planejamento-2027.pdf');
+let n=$('whats').value.replace(/\D/g,'');if(n&&!n.startsWith('55'))n='55'+n;
+if(n.length>=12)window.open('https://wa.me/'+n+'?text='+encodeURIComponent('O meu planejamento 2027 em PDF acabou de ser baixado. Anexa aqui o ficheiro planejamento-2027.pdf.'),'_blank');
+else alert('PDF baixado. Anexa o ficheiro no teu WhatsApp.')}};
+function gerarPDF(){const {jsPDF}=window.jspdf;const doc=new jsPDF();
 doc.setFillColor(5,5,8);doc.rect(0,0,210,297,'F');
 doc.setDrawColor(212,175,55);doc.setLineWidth(1.2);doc.rect(7,7,196,283);
 doc.setLineWidth(.4);doc.rect(10,10,190,277);
@@ -139,7 +143,8 @@ let y=76;for(const l of linhas){
 if(/^(AS TUAS RESPOSTAS|ESTRATÉGIA)/.test(l)){doc.setTextColor(245,215,110);doc.setFont('times','bold');y+=2}
 else{doc.setTextColor(255,255,255);doc.setFont('times','normal')}
 doc.text(l,15,y);y+=5.4}
-doc.save('planejamento-2027.pdf')};
+return doc}
+$('btnBaixar').onclick=()=>gerarPDF().save('planejamento-2027.pdf');
 $('btnPartilhar').onclick=async()=>{if(navigator.share){try{await navigator.share({title:'O meu Planejamento 2027',text:texto})}catch(e){}}
 else{await navigator.clipboard.writeText(texto);alert('Planejamento copiado! Cola onde quiseres.')}};
 </script></body></html>
