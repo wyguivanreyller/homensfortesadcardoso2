@@ -2,9 +2,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Assentados na Mesa do Criador | AD Cardoso 2</title>
 <style>
-:root{--bg:#fffaf0;--acc:#b8860b;--acc2:#8a6d1f;--txt:#1a1205;--mut:#5c4a1f;--line:#d4af37}
+:root{--bg:#050508;--acc:#d4af37;--acc2:#f5d76e;--txt:#ffffff;--mut:#e8d9a8;--line:#8a6d1f}
 *{box-sizing:border-box}body{margin:0;color:var(--txt);font-family:"Segoe UI",Roboto,Arial,sans-serif;
-background:radial-gradient(900px 520px at 50% -10%,#f7e7bd,var(--bg)),repeating-linear-gradient(0deg,transparent 0 39px,rgba(212,175,55,.07) 40px),repeating-linear-gradient(90deg,transparent 0 39px,rgba(212,175,55,.07) 40px);background-color:var(--bg)}
+background:radial-gradient(900px 520px at 50% -10%,#3a2c05,var(--bg)),repeating-linear-gradient(0deg,transparent 0 39px,rgba(212,175,55,.07) 40px),repeating-linear-gradient(90deg,transparent 0 39px,rgba(212,175,55,.07) 40px);background-color:var(--bg)}
 main{max-width:760px;margin:auto;padding:20px 14px 56px}.center{text-align:center}
 .logo-wrap{perspective:900px;display:flex;justify-content:center;position:relative;padding:14px 0}
 .logo-wrap::before,.logo-wrap::after{content:"";position:absolute;left:50%;top:50%;border:1px dashed rgba(212,175,55,.6);border-radius:50%}
@@ -17,16 +17,16 @@ main{max-width:760px;margin:auto;padding:20px 14px 56px}.center{text-align:cente
 h1{font-size:40px;line-height:1.05;text-shadow:0 0 22px rgba(212,175,55,.65);margin:8px 0}
 .sub{color:var(--acc2);letter-spacing:4px;font-weight:800}
 .tag{display:inline-block;border:1px solid var(--acc);color:var(--acc2);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:800;letter-spacing:1px;box-shadow:0 0 14px rgba(212,175,55,.35)}
-.card{background:linear-gradient(160deg,rgba(212,175,55,.14),rgba(255,255,255,.94) 45%);border:1px solid rgba(212,175,55,.55);
+.card{background:linear-gradient(160deg,rgba(212,175,55,.14),rgba(12,12,16,.92) 45%);border:1px solid rgba(212,175,55,.55);
 clip-path:polygon(0 14px,14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%);
 box-shadow:0 0 28px rgba(212,175,55,.22);padding:20px;margin:16px 0}
 label{display:block;margin:14px 0 6px;color:var(--acc2);font-weight:800}
-input,textarea,select{width:100%;padding:14px;border-radius:14px;border:1px solid var(--line);background:#ffffff;color:var(--txt);font-size:16px}
+input,textarea,select{width:100%;padding:14px;border-radius:14px;border:1px solid var(--line);background:#0a0a0e;color:var(--txt);font-size:16px}
 button{background:linear-gradient(90deg,var(--acc),#8a6d1f);color:#ffffff;border:0;padding:16px 20px;font-weight:900;font-size:16px;cursor:pointer;width:100%;
 clip-path:polygon(0 10px,10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%);box-shadow:0 0 18px rgba(212,175,55,.4)}
 .q{font-size:19px;font-weight:800;margin:0 0 4px}.mut{color:var(--mut)}.num{color:var(--acc2)}
 #plano{display:none;white-space:pre-wrap;line-height:1.65}
-.progress{height:10px;background:#f3e5c3;border:1px solid var(--line);border-radius:99px;overflow:hidden}
+.progress{height:10px;background:#1a1503;border:1px solid var(--line);border-radius:99px;overflow:hidden}
 .progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:.4s;box-shadow:0 0 16px var(--acc)}
 </style><script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script></head><body><main>
 <header class="center">
@@ -94,10 +94,10 @@ Olá, ${nome}, tudo bem?
 Seja muito bem-vindo(a) à mesa do aperfeiçoamento para 2027 com o Criador. Está aqui o teu planejamento para um ano de aperfeiçoamento e mudança de vida, montado a partir das tuas respostas.
 
 AS TUAS RESPOSTAS
-🙏 Espiritual: ${resp('q3')} • Compromisso: ${resp('q4')}
-❤️ Sentimental: ${resp('q5')} • Necessidade: ${resp('q6')}
-💰 Financeiro: ${resp('q1')} • Separar por mês: ${resp('q2')}
-✍️ Declaração: "${$('q7').value.trim()}"
+Espiritual: ${resp('q3')} • Compromisso: ${resp('q4')}
+Sentimental: ${resp('q5')} • Necessidade: ${resp('q6')}
+Financeiro: ${resp('q1')} • Separar por mês: ${resp('q2')}
+Declaração: "${$('q7').value.trim()}"
 
 ESTRATÉGIA MÊS A MÊS
 Janeiro — Começa: ${resp('q4').toLowerCase()} todos os dias; anota todas as despesas.
@@ -122,14 +122,24 @@ if(n.length<10){alert('Escreve o teu WhatsApp com DDD no início do questionári
 if(!n.startsWith('55'))n='55'+n;
 window.open('https://wa.me/'+n+'?text='+encodeURIComponent(texto),'_blank')};
 $('btnBaixar').onclick=()=>{const {jsPDF}=window.jspdf;const doc=new jsPDF();
-doc.setFillColor(5,5,8);doc.rect(0,0,210,34,'F');
-doc.setTextColor(245,215,110);doc.setFontSize(15);
-doc.text('ASSENTADOS NA MESA DO CRIADOR',105,15,{align:'center'});
+doc.setFillColor(5,5,8);doc.rect(0,0,210,297,'F');
+doc.setDrawColor(212,175,55);doc.setLineWidth(1.2);doc.rect(8,8,194,281);
+doc.setLineWidth(.4);doc.rect(11,11,188,275);
+try{const img=document.querySelector('header img');if(img)doc.addImage(img.src,'JPEG',75,16,60,86)}catch(e){}
+doc.setTextColor(245,215,110);doc.setFont('times','bold');doc.setFontSize(17);
+doc.text('ASSENTADOS NA MESA DO CRIADOR',105,112,{align:'center'});
 doc.setFontSize(11);doc.setTextColor(255,255,255);
-doc.text('O Segredo do Aperfeiçoamento para 2027 • AD Cardoso 2',105,24,{align:'center'});
-doc.setTextColor(20,20,20);doc.setFontSize(11);
-const linhas=doc.splitTextToSize(texto.split(String.fromCharCode(10)).slice(3).join(String.fromCharCode(10)),180);
-doc.text(linhas,15,44);
+doc.text('O Segredo do Aperfeiçoamento para 2027',105,119,{align:'center'});
+doc.setTextColor(212,175,55);doc.text('AD Cardoso 2 • Uma Igreja Acolhedora',105,125,{align:'center'});
+doc.setDrawColor(212,175,55);doc.line(30,130,180,130);
+doc.setTextColor(255,255,255);doc.setFont('times','normal');doc.setFontSize(10.5);
+const corpo=texto.split(String.fromCharCode(10)).slice(3).join(String.fromCharCode(10));
+const linhas=doc.splitTextToSize(corpo,172);
+let y=138;for(const l of linhas){if(y>278){doc.addPage();doc.setFillColor(5,5,8);doc.rect(0,0,210,297,'F');
+doc.setDrawColor(212,175,55);doc.rect(8,8,194,281);doc.setTextColor(255,255,255);y=20}
+if(/^(AS TUAS RESPOSTAS|ESTRATÉGIA)/.test(l)){doc.setTextColor(245,215,110);doc.setFont('times','bold')}
+else{doc.setTextColor(255,255,255);doc.setFont('times','normal')}
+doc.text(l,19,y);y+=5.2}
 doc.save('planejamento-2027.pdf')};
 $('btnPartilhar').onclick=async()=>{if(navigator.share){try{await navigator.share({title:'O meu Planejamento 2027',text:texto})}catch(e){}}
 else{await navigator.clipboard.writeText(texto);alert('Planejamento copiado! Cola onde quiseres.')}};
