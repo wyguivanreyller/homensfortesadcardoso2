@@ -41,6 +41,7 @@ clip-path:polygon(0 10px,10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 
 <section class="card">
 <label>Nome completo *</label><input id="nome" required placeholder="O teu nome completo">
 <label>E-mail para receberes o planejamento *</label><input id="email" type="email" required placeholder="teuemail@exemplo.com">
+<label>WhatsApp (com DDD)</label><input id="whats" type="tel" placeholder="(62) 99999-9999">
 </section>
 <section class="card"><p class="q"><span class="num">01</span> — Espiritual: como está a tua vida com Deus hoje?</p>
 <select id="q3" required><option value="">Escolhe...</option><option>Quero voltar para Deus</option><option>Estou firme, mas quero crescer</option><option>Preciso de libertação e cura</option><option>Quero servir e liderar</option><option value="__outra">Outra (escreve a tua)</option></select><input id="q3Outra" placeholder="Escreve a tua resposta..." style="display:none;margin-top:10px"></section>
@@ -64,6 +65,7 @@ clip-path:polygon(0 10px,10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 
 <p class="mut">Guarda o teu planejamento: baixa ou partilha.</p>
 <button id="btnBaixar">⬇ BAIXAR O PLANEJAMENTO</button>
 <button id="btnPartilhar" style="margin-top:12px">↗ PARTILHAR</button>
+<button id="btnWhats" style="margin-top:12px;background:linear-gradient(90deg,#128c4a,#25d366)">💬 RECEBER NO MEU WHATSAPP</button>
 </section>
 <footer class="center mut"><p>“Porque eu bem sei os pensamentos que penso de vós, diz o SENHOR; pensamentos de paz, e não de mal, para vos dar o fim que esperais.” — Jeremias 29:11</p>
 <p>Rua 28 c/ 40, Bairro Cardoso 2 - Aparecida de Goiânia - GO</p></footer>
@@ -105,6 +107,10 @@ Declara todos os dias: "Em 2027, eu estou assentado na mesa do Criador. Deus cri
 — AD Cardoso 2 • Campo de Campinas`;
 $('plano').textContent=texto;$('planoCard').style.display='block';$('plano').style.display='block';
 $('planoCard').scrollIntoView({behavior:'smooth'})};
+$('btnWhats').onclick=()=>{let n=$('whats').value.replace(/\D/g,'');
+if(n.length<10){alert('Escreve o teu WhatsApp com DDD no início do questionário.');return}
+if(!n.startsWith('55'))n='55'+n;
+window.open('https://wa.me/'+n+'?text='+encodeURIComponent(texto),'_blank')};
 $('btnBaixar').onclick=()=>{const a=document.createElement('a');
 a.href=URL.createObjectURL(new Blob([texto],{type:'text/plain;charset=utf-8'}));
 a.download='planejamento-2027.txt';a.click()};
