@@ -128,9 +128,7 @@ doc.text('ASSENTADOS NA MESA DO CRIADOR',105,15,{align:'center'});
 doc.setFontSize(11);doc.setTextColor(255,255,255);
 doc.text('O Segredo do Aperfeiçoamento para 2027 • AD Cardoso 2',105,24,{align:'center'});
 doc.setTextColor(20,20,20);doc.setFontSize(11);
-const linhas=doc.splitTextToSize(texto.split('
-').slice(3).join('
-'),180);
+const linhas=doc.splitTextToSize(texto.split(String.fromCharCode(10)).slice(3).join(String.fromCharCode(10)),180);
 doc.text(linhas,15,44);
 doc.save('planejamento-2027.pdf')};
 $('btnPartilhar').onclick=async()=>{if(navigator.share){try{await navigator.share({title:'O meu Planejamento 2027',text:texto})}catch(e){}}
