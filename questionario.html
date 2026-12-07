@@ -119,12 +119,9 @@ $('plano').textContent=texto;$('planoCard').style.display='block';$('plano').sty
 $('planoCard').scrollIntoView({behavior:'smooth'})};
 $('btnWhats').onclick=async()=>{const doc=gerarPDF();
 const blob=doc.output('blob');const file=new File([blob],'planejamento-2027.pdf',{type:'application/pdf'});
-if(navigator.canShare&&navigator.canShare({files:[file]})){
-try{await navigator.share({files:[file],title:'O meu Planejamento 2027',text:'O meu planejamento 2027 — Assentados na Mesa do Criador'})}catch(e){}}
-else{doc.save('planejamento-2027.pdf');
-let n=$('whats').value.replace(/\D/g,'');if(n&&!n.startsWith('55'))n='55'+n;
-if(n.length>=12)window.open('https://wa.me/'+n+'?text='+encodeURIComponent('O meu planejamento 2027 em PDF acabou de ser baixado. Anexa aqui o ficheiro planejamento-2027.pdf.'),'_blank');
-else alert('PDF baixado. Anexa o ficheiro no teu WhatsApp.')}};
+try{if(navigator.share){await navigator.share({files:[file],title:'O meu Planejamento 2027'});return}}catch(e){if(e&&e.name==='AbortError')return}
+doc.save('planejamento-2027.pdf');
+alert('O teu PDF foi baixado. Abre o WhatsApp e anexa o ficheiro planejamento-2027.pdf.')};
 function gerarPDF(){const {jsPDF}=window.jspdf;const doc=new jsPDF();
 doc.setFillColor(5,5,8);doc.rect(0,0,210,297,'F');
 doc.setDrawColor(212,175,55);doc.setLineWidth(1.2);doc.rect(7,7,196,283);
